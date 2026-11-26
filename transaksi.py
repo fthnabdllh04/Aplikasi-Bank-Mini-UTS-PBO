@@ -5,7 +5,6 @@ from rekening import Rekening
 class Transaksi:
     """Class Transaksi yang berelasi (Association) dengan tepat satu objek Rekening."""
 
-    # Constructor berparameter menerima objek Rekening sebagai bentuk relasi Association
     def __init__(
         self,
         id_transaksi: str,
@@ -13,15 +12,14 @@ class Transaksi:
         jenis_transaksi: str,
         nominal: float,
     ):
-        # Minimal 3 atribut private
         self.__id_transaksi = id_transaksi
-        self.__rekening = rekening  # Relasi Association ke 1 objek Rekening
-        self.__jenis_transaksi = jenis_transaksi  # "SETOR" atau "TARIK"
+        self.__rekening = rekening  
+        self.__jenis_transaksi = jenis_transaksi  
         self.__nominal = nominal
         self.__waktu = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         self.__status_berhasil = False
 
-    # Getter untuk menjaga enkapsulasi
+    # Getter 
     def get_id_transaksi(self) -> str:
         return self.__id_transaksi
 
@@ -37,7 +35,6 @@ class Transaksi:
     def get_status_berhasil(self) -> bool:
         return self.__status_berhasil
 
-    # Method tambahan 1: Eksekusi transaksi pada objek rekening terkait
     def proses_transaksi(self) -> bool:
         if self.__jenis_transaksi.upper() == "SETOR":
             self.__status_berhasil = self.__rekening.setor_tunai(self.__nominal)
@@ -48,7 +45,6 @@ class Transaksi:
             self.__status_berhasil = False
         return self.__status_berhasil
 
-    # Method tambahan 2: Cetak struk/riwayat transaksi
     def detail_transaksi(self) -> str:
         status = "BERHASIL" if self.__status_berhasil else "GAGAL"
         return (

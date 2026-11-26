@@ -2,7 +2,6 @@ from rekening_giro import RekeningGiro
 from rekening_tabungan import RekeningTabungan
 from transaksi import Transaksi
 
-# List untuk menyimpan objek Rekening dan riwayat Transaksi di memori
 daftar_rekening = []
 daftar_transaksi = []
 
@@ -34,7 +33,6 @@ def menu_tambah_data():
         limit = float(input("Masukkan Limit Tarik Harian (Rp): "))
         jenis = input("Jenis Tabungan (Reguler/Prioritas): ")
 
-        # Instansiasi objek RekeningTabungan
         rek_baru = RekeningTabungan(no_rek, nama, saldo, bunga, limit, jenis)
         daftar_rekening.append(rek_baru)
         print("Rekening Tabungan berhasil dibuat!")
@@ -49,7 +47,6 @@ def menu_tambah_data():
         overdraft = float(input("Masukkan Limit Overdraft (Rp): "))
         perusahaan = input("Masukkan Nama Perusahaan/Usaha: ")
 
-        # Instansiasi objek RekeningGiro
         rek_baru = RekeningGiro(no_rek, nama, saldo, overdraft, perusahaan)
         daftar_rekening.append(rek_baru)
         print("Rekening Giro berhasil dibuat!")
@@ -65,7 +62,6 @@ def menu_tambah_data():
         jenis = input("Jenis Transaksi (SETOR / TARIK): ").upper()
         nominal = float(input("Masukkan Nominal (Rp): "))
 
-        # Instansiasi objek Transaksi yang berelasi dengan 1 objek Rekening
         trx = Transaksi(id_trx, rek, jenis, nominal)
         if trx.proses_transaksi():
             print(f"Transaksi {id_trx} BERHASIL diproses!")
@@ -159,7 +155,7 @@ def menu_cek_status():
 
 def main():
     """Fungsi utama untuk menjalankan perulangan menu CLI."""
-    # Data awal (dummy) agar program langsung bisa diuji saat dijalankan
+    # Data dummy
     r1 = RekeningTabungan(
         "1001", "Futhin Abdullah", 1500000.0, 3.5, 5000000.0, "Prioritas"
     )
@@ -168,7 +164,7 @@ def main():
 
     while True:
         print("\n==========================================")
-        print("     APLIKASI REKENING BANK MINI (CLI)    ")
+        print("     SELAMAT DATANG DI BANK EMMO          ")
         print("==========================================")
         print("1. Tambah Data (Rekening / Transaksi)")
         print("2. Tampilkan Data (Rekening & Transaksi)")
@@ -191,7 +187,7 @@ def main():
         elif pilihan == "5":
             menu_cek_status()
         elif pilihan == "6":
-            print("Terima kasih telah menggunakan Aplikasi Rekening Bank Mini.")
+            print("Terima kasih telah menggunakan BANK EMMO.")
             break
         else:
             print("Pilihan tidak valid, silakan masukkan angka 1-6.")
