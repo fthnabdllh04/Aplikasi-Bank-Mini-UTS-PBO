@@ -4,7 +4,6 @@ from rekening import Rekening
 class RekeningTabungan(Rekening):
     """Subclass RekeningTabungan mewarisi class Rekening."""
 
-# memanggil constructor superclass
     def __init__(
         self,
         no_rekening: str,
@@ -19,7 +18,7 @@ class RekeningTabungan(Rekening):
         self.__limit_tarik_harian = limit_tarik_harian
         self.__jenis_tabungan = jenis_tabungan
 
-    # Getter 
+    # Getter
     def get_bunga_tahunan(self) -> float:
         return self.__bunga_tahunan
 
@@ -31,9 +30,11 @@ class RekeningTabungan(Rekening):
 
     def hitung_dan_tambah_bunga(self) -> float:
         bunga_bulanan = self.get_saldo() * (self.__bunga_tahunan / 100 / 12)
-        self.setor_tunai(bunga_bulanan)
-        return bunga_bulanan
+        if self.setor_tunai(bunga_bulanan):
+            return bunga_bulanan
+        return 0.0
 
+    # OVERRIDE 1:limit harian
     def tarik_tunai(self, jumlah: float) -> bool:
         if jumlah > self.__limit_tarik_harian:
             print(
@@ -42,6 +43,14 @@ class RekeningTabungan(Rekening):
             return False
         return super().tarik_tunai(jumlah)
 
+    # OVERRIDE 2: mencairkan bunga
+    def proses_bulanan(self) -> str:
+        bunga = self.hitung_dan_tambah_bunga()
+        if bunga > 0:
+            return f"Bunga bulanan sebesar Rp{bunga:,.2f} berhasil ditambahkan ke saldo!"
+        return "Proses bunga bulanan gagal atau saldo Rp0."
+
+    # OVERRIDE 3: Info rekening untuk tabungan
     def info_rekening(self) -> str:
         return (
             f"[TABUNGAN - {self.__jenis_tabungan}] {super().info_rekening()} | "

@@ -7,7 +7,6 @@ daftar_transaksi = []
 
 
 def cari_rekening_by_nomor(no_rek: str):
-    """Fungsi helper untuk mencari objek rekening berdasarkan nomor rekening."""
     for rek in daftar_rekening:
         if rek.get_no_rekening() == no_rek:
             return rek
@@ -15,7 +14,6 @@ def cari_rekening_by_nomor(no_rek: str):
 
 
 def menu_tambah_data():
-    """Menu 1: Tambah Rekening Baru atau Tambah Transaksi."""
     print("\n--- TAMBAH DATA ---")
     print("1. Buka Rekening Tabungan")
     print("2. Buka Rekening Giro")
@@ -102,7 +100,7 @@ def menu_cari_data():
 
 
 def menu_ubah_data():
-    """Menu 4: Mengubah data nama pemilik atau menghitung bunga bulanan."""
+    """Menu 4: Mengubah data nama pemilik atau menjalankan proses bulanan (Polymorphism)."""
     print("\n--- UBAH DATA REKENING ---")
     no_rek = input("Masukkan No. Rekening yang akan diubah: ")
     rek = cari_rekening_by_nomor(no_rek)
@@ -112,22 +110,17 @@ def menu_ubah_data():
 
     print(f"Data saat ini: {rek.info_rekening()}")
     print("1. Ubah Nama Pemilik")
-    if isinstance(rek, RekeningTabungan):
-        print("2. Cairkan Bunga Bulanan ke Saldo")
-    elif isinstance(rek, RekeningGiro):
-        print("2. Potong Biaya Administrasi Bulanan")
+    print("2. Proses Administrasi / Bunga Bulanan")
 
     opsi = input("Pilih aksi: ")
     if opsi == "1":
         nama_baru = input("Masukkan Nama Pemilik Baru: ")
         rek.ubah_nama_pemilik(nama_baru)
         print("Nama pemilik berhasil diperbarui!")
-    elif opsi == "2" and isinstance(rek, RekeningTabungan):
-        bunga = rek.hitung_dan_tambah_bunga()
-        print(f"Bunga sebesar Rp{bunga:,.2f} berhasil ditambahkan ke saldo!")
-    elif opsi == "2" and isinstance(rek, RekeningGiro):
-        if rek.potong_biaya_admin():
-            print("Biaya admin bulanan berhasil dipotong!")
+    elif opsi == "2":
+        # POLYMORPHISM
+        hasil = rek.proses_bulanan()
+        print(hasil)
     else:
         print("Pilihan tidak valid.")
 
